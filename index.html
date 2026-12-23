@@ -151,7 +151,7 @@
   .hero-price span{display:block;font-size:12px;color:#cfe3d2;font-weight:600}
 
   /* ---------- Strip statistik ---------- */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);
     border-bottom:1px solid var(--line)}
   .stats>div{padding:16px 10px 14px;text-align:center}
   .stats>div+div{border-left:1px solid rgba(201,162,75,.22)}
@@ -513,7 +513,10 @@
     .hero-poin,.hero-cta{justify-content:center}
     .hero-img-wrap{justify-self:center;max-width:196px}
     .hero-price{left:-8px;bottom:20px;text-align:left}
+    .stats{grid-template-columns:repeat(2,1fr)}
     .stats>div{padding:20px 7px 18px}
+    .stats>div:nth-child(3){border-left:0}
+    .stats>div:nth-child(n+3){border-top:1px solid rgba(201,162,75,.22)}
     .stats .label{font-size:11.5px}
   }
   @media (max-width:640px){
@@ -589,6 +592,7 @@
     <div><div class="nilai">12</div><div class="label">pilihan paket parcel jadi</div></div>
     <div><div class="nilai">Rp38–190rb</div><div class="label">harga per parcel, sesuai foto</div></div>
     <div><div class="nilai emas">GRATIS</div><div class="label">ongkir minimal 3 pcs di DIY</div></div>
+    <div><div class="nilai" id="totalVisitor">&hellip;</div><div class="label">total visitor website ini</div></div>
   </div>
 </div>
 
@@ -655,6 +659,7 @@
       <div class="sesi-baris"><span>Durasi di halaman</span><b id="sesiDurasi">00:00</b></div>
       <div class="sesi-baris"><span>Pilihan parcel saat ini</span><b id="sesiPilihan">Belum memilih paket</b></div>
       <div class="sesi-baris"><span>Area gratis ongkir</span><b>DIY · minimal 3 pcs</b></div>
+      <div class="sesi-baris"><span>Total visitor website</span><b id="totalVisitorData">&hellip;</b></div>
       <div class="angka-layanan">
         <div><div class="nilai" data-hitung="12">12</div><div class="label">paket jadi siap kirim</div></div>
         <div><div class="nilai" data-hitung="46">46</div><div class="label">produk susun sendiri</div></div>
@@ -1328,7 +1333,7 @@ function csJawab(tanya){
   if (ana("isi","isinya","isine"))
     return "Isi Paket Parcel Jadi berbeda-beda untuk setiap harga, dan sudah kami tulis lengkap di setiap kartu paket di tab Paket Jadi. Sebutkan harganya supaya saya jawab dengan tepat, contohnya \"paket 65 ribu\" atau \"Festive Box\".\n\nUmumnya isinya biskuit/wafer kaleng, sirup, gula, minyak, teh, keranjang, pita, dan kartu ucapan Idul Fitri.";
   if (ana("testimoni","ulasan","review","pengunjung"))
-    return "Di halaman ini ada bagian Data Pengunjung dan Testimoni Pengunjung, Kak, di bawah catatan harga. Isi form data pengunjung kalau mau dibantu admin lewat WhatsApp, atau tulis testimoni kalau sudah pernah pesan — testimoninya langsung disetujui dan tampil di halaman ini, salinannya juga terkirim ke admin lewat WhatsApp.";
+    return "Total visitor website ini tertulis di strip statistik di bawah foto utama, Kak, dan juga di kartu Data Pengunjung. Di halaman ini ada bagian Data Pengunjung dan Testimoni Pengunjung, Kak, di bawah catatan harga. Isi form data pengunjung kalau mau dibantu admin lewat WhatsApp, atau tulis testimoni kalau sudah pernah pesan — testimoninya langsung disetujui dan tampil di halaman ini, salinannya juga terkirim ke admin lewat WhatsApp.";
   if (ana("stok","ready","tersedia","masih ada"))
     return "Isi parcel menyesuaikan stok yang tersedia, Kak. Supaya tidak kecewa, sebelum order dalam jumlah banyak sebaiknya konfirmasi dulu lewat WhatsApp — klik tombol hijau di bawah chat ini untuk langsung terhubung.";
   if (ana("bayar","pembayaran","transfer","dp","cod","tunai"))
@@ -1427,6 +1432,24 @@ updateBar();
   }
   segarkanDurasi();
   setInterval(segarkanDurasi, 1000);
+
+  /* Total visitor: counter bersama untuk semua pengunjung website ini.
+     Setiap kunjungan menambah satu, lalu angka totalnya ditampilkan di
+     strip statistik atas dan kartu Data Pengunjung. Bila layanan counter
+     tidak terjangkau, tampil tanda strip — bukan angka karangan. */
+  (function(){
+    var els = [document.getElementById("totalVisitor"),
+               document.getElementById("totalVisitorData")];
+    function tampil(teks){ els.forEach(function(el){ if (el) el.textContent = teks; }); }
+    if (!window.fetch) { tampil("—"); return; }
+    fetch("https://abacus.jasoncameron.dev/hit/parceljogja-my-id/total-visitor")
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        var n = Number(d && d.value);
+        tampil(isFinite(n) ? n.toLocaleString("id-ID") : "—");
+      })
+      .catch(function(){ tampil("—"); });
+  })();
 
   /* Angka layanan dihitung naik saat terlihat (hormati reduced-motion). */
   var angkaEls = document.querySelectorAll("[data-hitung]");

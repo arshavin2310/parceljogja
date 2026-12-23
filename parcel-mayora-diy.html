@@ -413,7 +413,7 @@
   .testi-card blockquote{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;
     font-style:italic;line-height:1.45;color:var(--emerald-deep);overflow-wrap:anywhere}
   .testi-card .status{margin-top:13px;padding-top:11px;border-top:1px solid #eadfc2;
-    font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-dark)}
+    font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0e7a3d}
   .testi-kosong{grid-column:1/-1;text-align:center;padding:28px 20px;border:1px dashed var(--line);
     border-radius:20px;background:rgba(246,239,219,.04);color:var(--muted);line-height:1.7;font-size:14px}
   .testi-kosong b{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:#fdf8ea;margin-bottom:6px}
@@ -687,14 +687,14 @@
   </div>
 
   <h2 id="testimoni">Testimoni Pengunjung<span class="garis"><i>◆</i></span></h2>
-  <p class="sub">Sudah pernah pesan parcel di M1 Yogyakarta? Ceritakan pengalaman Anda — testimoni terkirim ke admin untuk ditampilkan di halaman ini.</p>
-  <div class="testi-ringkasan" id="testiRingkasan"><span class="bintang" aria-hidden="true">★★★★★</span><span>Belum ada testimoni terpublikasi — jadilah yang pertama.</span></div>
+  <p class="sub">Sudah pernah pesan parcel di M1 Yogyakarta? Ceritakan pengalaman Anda — testimoni langsung disetujui dan tampil di halaman ini, tanpa menunggu persetujuan admin.</p>
+  <div class="testi-ringkasan" id="testiRingkasan"><span class="bintang" aria-hidden="true">★★★★★</span><span>Belum ada testimoni — jadilah yang pertama, langsung tampil begitu dikirim.</span></div>
   <div class="testi-grid" id="testiGrid">
-    <div class="testi-kosong" id="testiKosong"><b>Testimoni Anda di sini</b>Isi form di bawah, testimoni langsung tampil sebagai pratinjau dan terkirim ke WhatsApp admin untuk publikasi.</div>
+    <div class="testi-kosong" id="testiKosong"><b>Testimoni Anda di sini</b>Isi form di bawah, testimoni Anda langsung disetujui dan tampil di sini. Salinannya juga terkirim ke WhatsApp admin.</div>
   </div>
   <form class="form-card" id="formTestimoni">
     <h3>Tulis Testimoni</h3>
-    <p class="ket">Nama, asal, paket yang dipesan, dan penilaian Anda akan ditampilkan setelah disetujui admin.</p>
+    <p class="ket">Nama, asal, paket yang dipesan, dan penilaian Anda langsung ditampilkan begitu form dikirim — semua testimoni otomatis disetujui.</p>
     <div class="form-grid">
       <div class="field"><label for="testiNama">Nama *</label><input id="testiNama" name="nama" type="text" placeholder="Nama Anda" autocomplete="name" required></div>
       <div class="field"><label for="testiAsal">Asal *</label><input id="testiAsal" name="asal" type="text" placeholder="Contoh: Sleman" required></div>
@@ -704,7 +704,7 @@
       <div class="field lebar"><label for="testiIsi">Isi testimoni *</label><textarea id="testiIsi" name="isi" placeholder="Contoh: Parcelnya rapi, isinya sesuai foto, pengiriman ke kantor tepat waktu." required></textarea></div>
     </div>
     <button class="btn-wa" type="submit">Tampilkan &amp; Kirim Testimoni via WhatsApp</button>
-    <p class="form-note">Pratinjau tampil di halaman ini pada sesi Anda; publikasi untuk semua pengunjung dilakukan admin setelah testimoni diterima.</p>
+    <p class="form-note">Testimoni langsung disetujui dan tampil di halaman ini; salinannya terkirim ke WhatsApp admin sebagai pemberitahuan.</p>
   </form>
 
   <footer><b>M1 Yogyakarta</b><br>Parcel Idul Fitri &amp; bingkisan untuk Yogyakarta dan sekitarnya.<br>Paket jadi siap kirim, atau susun sendiri sesuai pesanan Anda.</footer>
@@ -1328,7 +1328,7 @@ function csJawab(tanya){
   if (ana("isi","isinya","isine"))
     return "Isi Paket Parcel Jadi berbeda-beda untuk setiap harga, dan sudah kami tulis lengkap di setiap kartu paket di tab Paket Jadi. Sebutkan harganya supaya saya jawab dengan tepat, contohnya \"paket 65 ribu\" atau \"Festive Box\".\n\nUmumnya isinya biskuit/wafer kaleng, sirup, gula, minyak, teh, keranjang, pita, dan kartu ucapan Idul Fitri.";
   if (ana("testimoni","ulasan","review","pengunjung"))
-    return "Di halaman ini ada bagian Data Pengunjung dan Testimoni Pengunjung, Kak, di bawah catatan harga. Isi form data pengunjung kalau mau dibantu admin lewat WhatsApp, atau tulis testimoni kalau sudah pernah pesan — testimoninya terkirim ke admin untuk ditampilkan di halaman ini.";
+    return "Di halaman ini ada bagian Data Pengunjung dan Testimoni Pengunjung, Kak, di bawah catatan harga. Isi form data pengunjung kalau mau dibantu admin lewat WhatsApp, atau tulis testimoni kalau sudah pernah pesan — testimoninya langsung disetujui dan tampil di halaman ini, salinannya juga terkirim ke admin lewat WhatsApp.";
   if (ana("stok","ready","tersedia","masih ada"))
     return "Isi parcel menyesuaikan stok yang tersedia, Kak. Supaya tidak kecewa, sebelum order dalam jumlah banyak sebaiknya konfirmasi dulu lewat WhatsApp — klik tombol hijau di bawah chat ini untuk langsung terhubung.";
   if (ana("bayar","pembayaran","transfer","dp","cod","tunai"))
@@ -1549,7 +1549,7 @@ updateBar();
     var quote = document.createElement("blockquote");
     quote.textContent = "“" + isi + "”";
     var status = document.createElement("div"); status.className = "status";
-    status.textContent = "Baru dikirim · menunggu publikasi admin";
+    status.textContent = "✓ Disetujui · langsung terpublikasi";
     card.appendChild(atas); card.appendChild(stars);
     card.appendChild(quote); card.appendChild(status);
     var grid = document.getElementById("testiGrid");
@@ -1559,8 +1559,8 @@ updateBar();
     var ringkasan = document.getElementById("testiRingkasan");
     if (ringkasan) ringkasan.innerHTML =
       '<span class="bintang" aria-hidden="true">★★★★★</span><span>' +
-      testimoniSesi.length + " testimoni baru sesi ini · rata-rata " +
-      rata.toFixed(1).replace(".", ",") + " dari 5 · menunggu publikasi admin.</span>";
+      testimoniSesi.length + " testimoni terpublikasi · rata-rata " +
+      rata.toFixed(1).replace(".", ",") + " dari 5 · semua langsung disetujui.</span>";
 
     kirimWa([
       "Halo M1 Yogyakarta, saya mau mengirim testimoni pengunjung:",
@@ -1571,9 +1571,9 @@ updateBar();
       "Penilaian: " + bintangTerpilih + " dari 5 bintang",
       "Testimoni: " + isi,
       "",
-      "Silakan ditampilkan di website bila berkenan. Terima kasih."
+      "Testimoni ini sudah langsung disetujui dan tampil di website. Terima kasih."
     ].join("\n"));
-    toast("Testimoni tampil sebagai pratinjau & diteruskan ke admin");
+    toast("Testimoni disetujui & langsung tampil");
     document.getElementById("testimoni").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();

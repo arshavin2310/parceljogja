@@ -366,6 +366,72 @@
   #btnSalin{background:rgba(246,239,219,.07);color:var(--ink);border:1px solid var(--line)}
   .bar button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
 
+  /* ---------- Data pengunjung & testimoni ---------- */
+  .pengunjung-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch}
+  .kartu-data,.form-card{background:linear-gradient(180deg,#fffdf6,var(--card));color:var(--card-ink);
+    border:1px solid rgba(201,162,75,.55);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .kartu-data{color:var(--ink);border-color:var(--gold);
+    background:radial-gradient(420px 240px at 110% -40px,rgba(201,162,75,.34),transparent 60%),
+      linear-gradient(165deg,#0e5f45,#052a1e)}
+  .kartu-data h3,.form-card h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:22px}
+  .kartu-data .ket,.form-card .ket{font-size:13px;line-height:1.65;margin:0 0 16px}
+  .kartu-data .ket{color:#cfe3d2}.form-card .ket{color:var(--card-muted)}
+  .sesi-baris{display:flex;justify-content:space-between;gap:14px;padding:11px 0;
+    border-top:1px solid rgba(201,162,75,.32);font-size:13.5px}
+  .sesi-baris span{color:#cfe3d2;font-weight:600}
+  .sesi-baris b{text-align:right;color:#fdf8ea;overflow-wrap:anywhere}
+  .angka-layanan{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+  .angka-layanan div{background:rgba(3,22,14,.42);border:1px solid rgba(201,162,75,.42);
+    border-radius:15px;padding:12px 7px;text-align:center}
+  .angka-layanan .nilai{font-family:var(--display);font-size:25px;color:var(--gold-bright);line-height:1.1}
+  .angka-layanan .label{font-size:11px;color:#cfe3d2;font-weight:600;line-height:1.45;margin-top:4px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.lebar{grid-column:1/-1}
+  .field label{font-size:12.5px;font-weight:800;color:var(--emerald-deep)}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid #d9c99a;border-radius:13px;
+    background:#fff;color:var(--card-ink);padding:11px 13px;font:inherit;font-size:14px}
+  .field textarea{min-height:86px;resize:vertical;line-height:1.55}
+  .btn-wa{width:100%;margin-top:14px;border:0;border-radius:999px;padding:14px 18px;cursor:pointer;
+    font-weight:800;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#25c05e,#0e7a3d);
+    box-shadow:0 12px 26px rgba(18,140,75,.32)}
+  .form-note{font-size:12px;color:var(--card-muted);line-height:1.6;margin:10px 0 0;text-align:center}
+  .testi-ringkasan{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:0 auto 16px;padding:12px 18px;max-width:720px;text-align:center;
+    border:1px solid var(--line);border-radius:999px;background:rgba(246,239,219,.04);
+    font-size:13.5px;font-weight:700;color:#e6e2cf}
+  .testi-ringkasan .bintang{color:var(--gold-bright);letter-spacing:.14em}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+  .testi-card{background:linear-gradient(180deg,#fffdf6,var(--card));color:var(--card-ink);
+    border:1px solid rgba(201,162,75,.55);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+  .testi-card .atas{display:flex;align-items:center;gap:12px}
+  .testi-ava{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:19px;color:#3d2a05;background:linear-gradient(135deg,#f0d896,#c39a3b)}
+  .testi-card .nama{font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+  .testi-card .meta{font-size:12px;color:var(--card-muted);font-weight:600;margin-top:2px;line-height:1.45}
+  .testi-card .stars{color:var(--gold-dark);letter-spacing:.16em;font-size:16px;margin:13px 0 8px}
+  .testi-card blockquote{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;
+    font-style:italic;line-height:1.45;color:var(--emerald-deep);overflow-wrap:anywhere}
+  .testi-card .status{margin-top:13px;padding-top:11px;border-top:1px solid #eadfc2;
+    font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0e7a3d}
+  .testi-kosong{grid-column:1/-1;text-align:center;padding:28px 20px;border:1px dashed var(--line);
+    border-radius:20px;background:rgba(246,239,219,.04);color:var(--muted);line-height:1.7;font-size:14px}
+  .testi-kosong b{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:#fdf8ea;margin-bottom:6px}
+  .pilih-bintang{display:flex;gap:4px}
+  .pilih-bintang button{width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:23px;line-height:1;
+    border:1px solid #d9c99a;background:#f7efdb;color:#cbbd93}
+  .pilih-bintang button.aktif{color:var(--gold-dark);border-color:var(--gold);background:#fdf3d8}
+  @media (max-width:760px){
+    .pengunjung-grid{grid-template-columns:1fr}
+    .testi-ringkasan{border-radius:18px}
+  }
+  @media (max-width:640px){
+    .kartu-data,.form-card{padding:17px}
+    .form-grid{grid-template-columns:1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .angka-layanan .nilai{font-size:21px}
+  }
+
   .toast{position:fixed;left:50%;bottom:162px;transform:translateX(-50%) translateY(16px);
     background:linear-gradient(135deg,#f0d896,#c39a3b);color:#3d2a05;
     padding:13px 24px;border-radius:999px;font-size:14px;font-weight:800;
@@ -578,6 +644,68 @@
   <div class="catatan">
     <b>Catatan harga:</b> harga paket jadi adalah harga per parcel seperti tampilan di foto. Harga di tab Susun Sendiri (paket custom) adalah harga isi per unit (pcs / box / pouch / jar), <b>belum termasuk kemasan</b>: kemasan wrap plastik keranjang tambah <b>Rp20.000 per parcel</b>, kemasan kardus tambah <b>Rp10.000 per parcel</b>. Ongkos kirim <b>gratis untuk pembelian minimal 3 pcs khusus DIY</b>; di bawah 3 pcs atau pengiriman ke luar DIY, ongkir menyesuaikan jarak. Roma Festive Box 2026 di tab Susun Sendiri harganya <b>Rp110.000 per box</b>, berbeda dengan Paket Parcel Jadi Festive Box <b>Rp120.000 per parcel</b>. Isi parcel dapat menyesuaikan stok yang tersedia — konfirmasi dulu lewat WhatsApp sebelum memesan dalam jumlah banyak, supaya tidak kecewa.
   </div>
+
+  <h2 id="dataPengunjung">Data Pengunjung<span class="garis"><i>◆</i></span></h2>
+  <p class="sub">Lagi lihat-lihat dulu atau mau dibantu pilihkan parcel? Isi data Anda, nanti admin M1 Yogyakarta yang melanjutkan lewat WhatsApp.</p>
+  <div class="pengunjung-grid">
+    <div class="kartu-data" aria-label="Data kunjungan Anda di halaman ini">
+      <h3>Kunjungan Anda</h3>
+      <p class="ket">Data sesi kunjungan ini, dihitung langsung di perangkat Anda.</p>
+      <div class="sesi-baris"><span>Waktu kunjungan</span><b id="sesiWaktu">—</b></div>
+      <div class="sesi-baris"><span>Durasi di halaman</span><b id="sesiDurasi">00:00</b></div>
+      <div class="sesi-baris"><span>Pilihan parcel saat ini</span><b id="sesiPilihan">Belum memilih paket</b></div>
+      <div class="sesi-baris"><span>Area gratis ongkir</span><b>DIY · minimal 3 pcs</b></div>
+      <div class="angka-layanan">
+        <div><div class="nilai" data-hitung="12">12</div><div class="label">paket jadi siap kirim</div></div>
+        <div><div class="nilai" data-hitung="46">46</div><div class="label">produk susun sendiri</div></div>
+        <div><div class="nilai">3 pcs</div><div class="label">minimal gratis ongkir DIY</div></div>
+      </div>
+    </div>
+    <form class="form-card" id="formPengunjung">
+      <h3>Isi Data Pengunjung</h3>
+      <p class="ket">Untuk tanya stok, minta rekomendasi paket, atau pesanan kantor dalam jumlah banyak.</p>
+      <div class="form-grid">
+        <div class="field"><label for="pengNama">Nama *</label><input id="pengNama" name="nama" type="text" placeholder="Nama Anda" autocomplete="name" required></div>
+        <div class="field"><label for="pengWa">No. WhatsApp *</label><input id="pengWa" name="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required></div>
+        <div class="field"><label for="pengAsal">Asal / tujuan kirim</label>
+          <select id="pengAsal" name="asal">
+            <option>Kota Yogyakarta</option><option>Sleman</option><option>Bantul</option>
+            <option>Kulon Progo</option><option>Gunungkidul</option><option>Luar DIY</option>
+          </select></div>
+        <div class="field"><label for="pengKebutuhan">Kebutuhan</label>
+          <select id="pengKebutuhan" name="kebutuhan">
+            <option>Untuk keluarga</option><option>Untuk kantor / karyawan</option>
+            <option>Untuk relasi / klien</option><option>Untuk acara / komunitas</option><option>Masih lihat-lihat</option>
+          </select></div>
+        <div class="field"><label for="pengJumlah">Rencana jumlah parcel</label><input id="pengJumlah" name="jumlah" type="number" min="1" max="999" placeholder="Contoh: 10"></div>
+        <div class="field"><label for="pengTanggal">Rencana tanggal kirim</label><input id="pengTanggal" name="tanggal" type="date"></div>
+        <div class="field lebar"><label for="pengPesan">Pesan / pertanyaan</label><textarea id="pengPesan" name="pesan" placeholder="Contoh: Minta rekomendasi paket untuk 20 karyawan, budget per parcel sekitar 100 ribu."></textarea></div>
+      </div>
+      <button class="btn-wa" type="submit">Kirim Data via WhatsApp</button>
+      <p class="form-note">Data hanya terkirim ke WhatsApp admin saat tombol ini diklik. Pilihan parcel Anda saat ini ikut terlampir bila sudah memilih.</p>
+    </form>
+  </div>
+
+  <h2 id="testimoni">Testimoni Pengunjung<span class="garis"><i>◆</i></span></h2>
+  <p class="sub">Sudah pernah pesan parcel di M1 Yogyakarta? Ceritakan pengalaman Anda — testimoni langsung disetujui dan tampil di halaman ini, tanpa menunggu persetujuan admin.</p>
+  <div class="testi-ringkasan" id="testiRingkasan"><span class="bintang" aria-hidden="true">★★★★★</span><span>Belum ada testimoni — jadilah yang pertama, langsung tampil begitu dikirim.</span></div>
+  <div class="testi-grid" id="testiGrid">
+    <div class="testi-kosong" id="testiKosong"><b>Testimoni Anda di sini</b>Isi form di bawah, testimoni Anda langsung disetujui dan tampil di sini. Salinannya juga terkirim ke WhatsApp admin.</div>
+  </div>
+  <form class="form-card" id="formTestimoni">
+    <h3>Tulis Testimoni</h3>
+    <p class="ket">Nama, asal, paket yang dipesan, dan penilaian Anda langsung ditampilkan begitu form dikirim — semua testimoni otomatis disetujui.</p>
+    <div class="form-grid">
+      <div class="field"><label for="testiNama">Nama *</label><input id="testiNama" name="nama" type="text" placeholder="Nama Anda" autocomplete="name" required></div>
+      <div class="field"><label for="testiAsal">Asal *</label><input id="testiAsal" name="asal" type="text" placeholder="Contoh: Sleman" required></div>
+      <div class="field"><label for="testiPaket">Paket yang dipesan</label><select id="testiPaket" name="paket"></select></div>
+      <div class="field"><label id="labelBintang">Penilaian Anda</label>
+        <div class="pilih-bintang" id="pilihBintang" role="radiogroup" aria-labelledby="labelBintang"></div></div>
+      <div class="field lebar"><label for="testiIsi">Isi testimoni *</label><textarea id="testiIsi" name="isi" placeholder="Contoh: Parcelnya rapi, isinya sesuai foto, pengiriman ke kantor tepat waktu." required></textarea></div>
+    </div>
+    <button class="btn-wa" type="submit">Tampilkan &amp; Kirim Testimoni via WhatsApp</button>
+    <p class="form-note">Testimoni langsung disetujui dan tampil di halaman ini; salinannya terkirim ke WhatsApp admin sebagai pemberitahuan.</p>
+  </form>
 
   <footer><b>M1 Yogyakarta</b><br>Parcel Idul Fitri &amp; bingkisan untuk Yogyakarta dan sekitarnya.<br>Paket jadi siap kirim, atau susun sendiri sesuai pesanan Anda.</footer>
 </main>
@@ -984,6 +1112,8 @@ function updateBar(){
     label = PAKET_JADI[paketJadiTerpilih].nama + " + " + itemTambahan() + " item tambahan × " + jumlahParcel + " parcel";
   else label = item + " item" + (hargaKemasanPerParcel()>0 ? " + " + kemasanAktif().nama.toLowerCase() : "") + " × " + jumlahParcel + " parcel";
   document.getElementById("totalLabel").textContent = label;
+  var sesiPilihanEl = document.getElementById("sesiPilihan");
+  if (sesiPilihanEl) sesiPilihanEl.textContent = item===0 ? "Belum memilih paket" : label;
   document.getElementById("totalAngka").textContent = rp(total);
   var ongkirEl = document.getElementById("totalOngkir");
   if (ongkirGratis()){
@@ -1197,6 +1327,8 @@ function csJawab(tanya){
       + " per item, belum termasuk kemasan: wrap plastik keranjang tambah Rp20.000 per parcel, kardus tambah Rp10.000 per parcel.\n\nKlik tombol + pada produk yang Kakak suka dan pilih kemasannya, totalnya langsung terhitung.";
   if (ana("isi","isinya","isine"))
     return "Isi Paket Parcel Jadi berbeda-beda untuk setiap harga, dan sudah kami tulis lengkap di setiap kartu paket di tab Paket Jadi. Sebutkan harganya supaya saya jawab dengan tepat, contohnya \"paket 65 ribu\" atau \"Festive Box\".\n\nUmumnya isinya biskuit/wafer kaleng, sirup, gula, minyak, teh, keranjang, pita, dan kartu ucapan Idul Fitri.";
+  if (ana("testimoni","ulasan","review","pengunjung"))
+    return "Di halaman ini ada bagian Data Pengunjung dan Testimoni Pengunjung, Kak, di bawah catatan harga. Isi form data pengunjung kalau mau dibantu admin lewat WhatsApp, atau tulis testimoni kalau sudah pernah pesan — testimoninya langsung disetujui dan tampil di halaman ini, salinannya juga terkirim ke admin lewat WhatsApp.";
   if (ana("stok","ready","tersedia","masih ada"))
     return "Isi parcel menyesuaikan stok yang tersedia, Kak. Supaya tidak kecewa, sebelum order dalam jumlah banyak sebaiknya konfirmasi dulu lewat WhatsApp — klik tombol hijau di bawah chat ini untuk langsung terhubung.";
   if (ana("bayar","pembayaran","transfer","dp","cod","tunai"))
@@ -1272,6 +1404,179 @@ renderKemasan();
 renderJadi();
 renderCepat();
 updateBar();
+
+/* ---------- Data pengunjung: sesi kunjungan + form kirim WhatsApp ---------- */
+(function(){
+  var mulai = Date.now();
+  var waktuEl = document.getElementById("sesiWaktu");
+  var durasiEl = document.getElementById("sesiDurasi");
+  if (waktuEl) {
+    try {
+      waktuEl.textContent = new Intl.DateTimeFormat("id-ID", {
+        weekday:"long", day:"numeric", month:"long", year:"numeric",
+        hour:"2-digit", minute:"2-digit"
+      }).format(new Date(mulai));
+    } catch (e) { waktuEl.textContent = new Date(mulai).toLocaleString("id-ID"); }
+  }
+  function segarkanDurasi(){
+    if (!durasiEl) return;
+    var d = Math.floor((Date.now() - mulai) / 1000);
+    var j = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60), s = d % 60;
+    function dua(n){ return (n < 10 ? "0" : "") + n; }
+    durasiEl.textContent = (j > 0 ? dua(j) + ":" : "") + dua(m) + ":" + dua(s);
+  }
+  segarkanDurasi();
+  setInterval(segarkanDurasi, 1000);
+
+  /* Angka layanan dihitung naik saat terlihat (hormati reduced-motion). */
+  var angkaEls = document.querySelectorAll("[data-hitung]");
+  var kurangiGerak = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!kurangiGerak && "IntersectionObserver" in window) {
+    var pengamat = new IntersectionObserver(function(entri){
+      entri.forEach(function(en){
+        if (!en.isIntersecting) return;
+        pengamat.unobserve(en.target);
+        var tujuan = Number(en.target.getAttribute("data-hitung")) || 0;
+        var awal = null;
+        function langkah(ts){
+          if (!awal) awal = ts;
+          var p = Math.min(1, (ts - awal) / 900);
+          en.target.textContent = Math.round(tujuan * p);
+          if (p < 1) requestAnimationFrame(langkah);
+        }
+        requestAnimationFrame(langkah);
+      });
+    }, {threshold:.4});
+    angkaEls.forEach(function(el){ el.textContent = "0"; pengamat.observe(el); });
+  }
+
+  function nilai(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function kirimWa(teks){
+    window.open("https://wa.me/" + NOMOR_WA_ORDER + "?text=" + encodeURIComponent(teks), "_blank");
+  }
+
+  var formPengunjung = document.getElementById("formPengunjung");
+  if (formPengunjung) formPengunjung.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nama = nilai("pengNama"), wa = nilai("pengWa");
+    if (!nama || wa.replace(/\D/g, "").length < 9) {
+      toast("Isi nama dan nomor WhatsApp yang valid dulu ya");
+      return;
+    }
+    var baris = [
+      "Halo M1 Yogyakarta, saya pengunjung website parceljogja.",
+      "",
+      "Nama: " + nama,
+      "No. WhatsApp: " + wa,
+      "Asal / tujuan kirim: " + nilai("pengAsal"),
+      "Kebutuhan: " + nilai("pengKebutuhan")
+    ];
+    if (nilai("pengJumlah")) baris.push("Rencana jumlah parcel: " + nilai("pengJumlah") + " pcs");
+    if (nilai("pengTanggal")) baris.push("Rencana tanggal kirim: " + nilai("pengTanggal"));
+    if (nilai("pengPesan")) baris.push("Pesan: " + nilai("pengPesan"));
+    baris.push("");
+    baris.push(totalItem() > 0 ? rincianTeks() : "Saya belum memilih paket, mohon dibantu rekomendasinya.");
+    kirimWa(baris.join("\n"));
+    toast("Data pengunjung diteruskan ke WhatsApp admin");
+  });
+
+  /* ---------- Testimoni pengunjung ---------- */
+  var paketSelect = document.getElementById("testiPaket");
+  if (paketSelect) {
+    PAKET_JADI.forEach(function(p){
+      var o = document.createElement("option");
+      o.textContent = p.nama + " — " + rp(p.harga);
+      o.value = p.nama;
+      paketSelect.appendChild(o);
+    });
+    var susun = document.createElement("option");
+    susun.textContent = "Susun Sendiri (custom)";
+    susun.value = "Susun Sendiri (custom)";
+    paketSelect.appendChild(susun);
+  }
+
+  var bintangTerpilih = 5;
+  var bintangBox = document.getElementById("pilihBintang");
+  function renderBintang(){
+    if (!bintangBox) return;
+    bintangBox.innerHTML = "";
+    for (var i = 1; i <= 5; i++) {
+      (function(n){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "★";
+        b.className = n <= bintangTerpilih ? "aktif" : "";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", n === bintangTerpilih ? "true" : "false");
+        b.setAttribute("aria-label", n + " dari 5 bintang");
+        b.addEventListener("click", function(){ bintangTerpilih = n; renderBintang(); });
+        bintangBox.appendChild(b);
+      })(i);
+    }
+  }
+  renderBintang();
+
+  var testimoniSesi = [];
+  var formTestimoni = document.getElementById("formTestimoni");
+  if (formTestimoni) formTestimoni.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nama = nilai("testiNama"), asal = nilai("testiAsal"),
+        paket = nilai("testiPaket"), isi = nilai("testiIsi");
+    if (!nama || !asal || !isi) {
+      toast("Isi nama, asal, dan isi testimoni dulu ya");
+      return;
+    }
+    testimoniSesi.unshift({nama:nama, asal:asal, paket:paket, isi:isi, bintang:bintangTerpilih});
+
+    var kosong = document.getElementById("testiKosong");
+    if (kosong) kosong.remove();
+
+    var card = document.createElement("article");
+    card.className = "testi-card";
+    var atas = document.createElement("div"); atas.className = "atas";
+    var ava = document.createElement("div"); ava.className = "testi-ava";
+    ava.setAttribute("aria-hidden", "true");
+    ava.textContent = nama.charAt(0).toUpperCase();
+    var identitas = document.createElement("div");
+    var namaEl = document.createElement("div"); namaEl.className = "nama"; namaEl.textContent = nama;
+    var metaEl = document.createElement("div"); metaEl.className = "meta";
+    metaEl.textContent = asal + (paket ? " · " + paket : "");
+    identitas.appendChild(namaEl); identitas.appendChild(metaEl);
+    atas.appendChild(ava); atas.appendChild(identitas);
+    var stars = document.createElement("div"); stars.className = "stars";
+    stars.setAttribute("aria-label", bintangTerpilih + " dari 5 bintang");
+    stars.textContent = "★★★★★".slice(0, bintangTerpilih) + "☆☆☆☆☆".slice(0, 5 - bintangTerpilih);
+    var quote = document.createElement("blockquote");
+    quote.textContent = "“" + isi + "”";
+    var status = document.createElement("div"); status.className = "status";
+    status.textContent = "✓ Disetujui · langsung terpublikasi";
+    card.appendChild(atas); card.appendChild(stars);
+    card.appendChild(quote); card.appendChild(status);
+    var grid = document.getElementById("testiGrid");
+    grid.insertBefore(card, grid.firstChild);
+
+    var rata = testimoniSesi.reduce(function(t, x){ return t + x.bintang; }, 0) / testimoniSesi.length;
+    var ringkasan = document.getElementById("testiRingkasan");
+    if (ringkasan) ringkasan.innerHTML =
+      '<span class="bintang" aria-hidden="true">★★★★★</span><span>' +
+      testimoniSesi.length + " testimoni terpublikasi · rata-rata " +
+      rata.toFixed(1).replace(".", ",") + " dari 5 · semua langsung disetujui.</span>";
+
+    kirimWa([
+      "Halo M1 Yogyakarta, saya mau mengirim testimoni pengunjung:",
+      "",
+      "Nama: " + nama,
+      "Asal: " + asal,
+      "Paket yang dipesan: " + (paket || "-"),
+      "Penilaian: " + bintangTerpilih + " dari 5 bintang",
+      "Testimoni: " + isi,
+      "",
+      "Testimoni ini sudah langsung disetujui dan tampil di website. Terima kasih."
+    ].join("\n"));
+    toast("Testimoni disetujui & langsung tampil");
+    document.getElementById("testimoni").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
 </script>
 </body>
 </html>

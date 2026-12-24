@@ -800,6 +800,25 @@
     .hero-grid>div:first-child,.hero-img-wrap{animation:none}
     .unggulan-strip>div:hover{transform:none}
   }
+
+  /* --- Kartu harga hero: di bawah foto, tidak menutupi produk --- */
+  .hero-img-wrap{display:flex;flex-direction:column}
+  .hero-img-wrap::before{height:auto;aspect-ratio:3/4}
+  .hero-thumb{bottom:182px}
+  .hero-price{
+    position:relative;left:auto;bottom:auto;z-index:3;
+    align-self:center;width:fit-content;max-width:100%;
+    margin-top:16px;padding:11px 22px 12px;border-radius:18px;
+    text-align:center;
+  }
+  .hero-price small{font-size:10px;letter-spacing:.2em}
+  .hero-price strong{font-size:27px;line-height:1.15}
+  .hero-price span{font-size:12px}
+  @media (max-width:760px){
+    .hero-thumb{bottom:164px}
+    .hero-price{left:auto;bottom:auto;margin-top:14px;padding:10px 20px 11px}
+    .hero-price strong{font-size:25px}
+  }
 </style>
 </head>
 <body>

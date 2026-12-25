@@ -1116,6 +1116,43 @@
     .promo-kartu{padding:22px 19px}
     .promo-banner{font-size:13.5px;padding:12px 14px}
   }
+  /* --- Login admin: gerbang panel, password dibuat sendiri pertama kali --- */
+  .admin-head>div:first-child{flex:1;min-width:0}
+  .admin-head .admin-tutup{margin-left:10px}
+  .admin-logout{flex:none;border:1px solid rgba(232,203,126,.55);cursor:pointer;
+    background:rgba(246,239,219,.08);color:var(--gold-bright);border-radius:999px;
+    padding:9px 16px;font-weight:800;font-size:13px}
+  .admin-logout[hidden],.admin-login[hidden],#adminKonten[hidden],
+  #adminPwUlangWrap[hidden]{display:none}
+  .admin-login{max-width:440px;margin:28px auto 10px;padding:28px 26px;
+    border:1px solid #eadfc2;border-radius:24px;background:#fff;
+    box-shadow:0 18px 40px rgba(22,51,42,.14)}
+  .admin-login .ikon-kunci{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;color:#3d2a05;
+    background:linear-gradient(135deg,#f7e7b8,#c39a3b);
+    box-shadow:0 12px 26px rgba(195,154,59,.35), inset 0 1px 0 rgba(255,255,255,.7)}
+  .admin-login .ikon-kunci svg{width:26px;height:26px}
+  .admin-login h3{margin:0;text-align:center;font-family:var(--display);
+    font-weight:400;font-size:25px;color:var(--emerald-deep)}
+  .admin-login .ket{margin:9px 0 20px;text-align:center;font-size:13.5px;
+    line-height:1.65;color:var(--card-muted)}
+  .admin-login .ket b{color:var(--emerald-deep)}
+  .admin-login .admin-form{grid-template-columns:1fr}
+  .admin-login .admin-btn{width:100%;margin-top:4px}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:78px !important}
+  .pw-lihat{position:absolute;top:50%;right:6px;transform:translateY(-50%);
+    border:0;background:#f7efdb;color:var(--emerald-deep);border-radius:999px;
+    padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;min-height:0}
+  .admin-login-error{margin:0;padding:12px 15px;border-radius:14px;font-size:13px;
+    font-weight:700;line-height:1.55;color:#8a2a1e;background:#fbeae6;border:1px solid #efc4ba}
+  .admin-login-error[hidden]{display:none}
+  .admin-login-catatan{margin:18px 0 0;padding-top:15px;border-top:1px solid #eadfc2;
+    font-size:12px;line-height:1.65;color:var(--card-muted);text-align:center}
+  @media (max-width:700px){
+    .admin-login{margin-top:20px;padding:23px 19px}
+    .admin-logout{padding:8px 13px;font-size:12.5px}
+  }
   @media print{
     .admin-fab,.admin-overlay{display:none !important}
   }
@@ -1347,9 +1384,34 @@
         <div class="judul" id="adminJudul">Panel Admin</div>
         <div class="sub-judul">Upload paket parcel baru, atur promo &amp; harga — langsung tampil di halaman ini.</div>
       </div>
+      <button class="admin-logout" id="adminLogout" type="button" hidden>Logout</button>
       <button class="admin-tutup" id="adminTutup" type="button" aria-label="Tutup panel admin">×</button>
     </div>
 
+    <!-- ===== Login admin (username: admin) ===== -->
+    <div class="admin-login" id="adminLogin">
+      <div class="ikon-kunci" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h3 id="adminLoginJudul">Login Admin</h3>
+      <p class="ket" id="adminLoginKet">Masuk dengan username <b>admin</b> dan password Anda untuk membuka panel.</p>
+      <form class="admin-form" id="adminLoginForm" autocomplete="on">
+        <div class="field"><label for="adminUser">Username</label>
+          <input id="adminUser" type="text" value="admin" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="adminPw">Password</label>
+          <div class="pw-wrap">
+            <input id="adminPw" type="password" autocomplete="current-password" placeholder="Password admin">
+            <button class="pw-lihat" id="adminPwLihat" type="button">Lihat</button>
+          </div></div>
+        <div class="field" id="adminPwUlangWrap" hidden><label for="adminPwUlang">Ulangi password baru</label>
+          <input id="adminPwUlang" type="password" autocomplete="new-password" placeholder="Ketik ulang password yang sama"></div>
+        <p class="admin-login-error" id="adminLoginError" role="alert" hidden></p>
+        <button class="admin-btn utama" id="adminLoginBtn" type="submit">Masuk</button>
+      </form>
+      <p class="admin-login-catatan" id="adminLoginCatatan"></p>
+    </div>
+
+    <div id="adminKonten" hidden>
     <p class="admin-jujur"><b>Penting:</b> website ini statis, jadi paket/promo/harga yang diubah di sini <b>tampil &amp; bisa diorder di perangkat ini selama halaman dibuka</b>. Supaya tampil permanen untuk semua pengunjung, klik tombol <b>Kirim ke WA Admin</b> — admin yang menerbitkannya ke website. Foto tidak bisa terlampir otomatis lewat link WhatsApp, jadi lampirkan foto parcelnya manual di chat WA.</p>
 
     <div class="admin-tabs" role="tablist" aria-label="Menu admin">
@@ -1437,6 +1499,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /#adminKonten -->
   </section>
 </div>
 
@@ -2385,6 +2448,181 @@ updateBar();
 
   function el(id){ return document.getElementById(id); }
   function nilai(id){ var e = el(id); return e ? e.value.trim() : ""; }
+
+  /* ----- Login admin -----
+     Username tetap "admin". Password pertama kali dibuat sendiri oleh
+     pengguna di panel ini; yang disimpan di perangkat (localStorage)
+     hanya hash SHA-256 + salt, bukan password aslinya. Sesi login
+     disimpan di sessionStorage supaya refresh halaman tidak langsung
+     logout; tombol Logout menghapus sesi dan mengunci panel lagi.
+     Karena website statis tanpa server, login ini mengunci panel di
+     perangkat ini — tiap perangkat membuat passwordnya sendiri. */
+  var KUNCI_HASH = "m1AdminLoginV1";
+  var KUNCI_SESI = "m1AdminSesiV1";
+  var hashDiMemori = null; /* cadangan bila localStorage tidak tersedia */
+  var sudahLogin = false;
+
+  function bacaHashTersimpan(){
+    try {
+      var s = localStorage.getItem(KUNCI_HASH);
+      if (s) return JSON.parse(s);
+    } catch (e) {}
+    return hashDiMemori;
+  }
+  function simpanHash(data){
+    hashDiMemori = data;
+    try { localStorage.setItem(KUNCI_HASH, JSON.stringify(data)); } catch (e) {}
+  }
+  function buatSalt(){
+    var a = new Uint8Array(16), i, hex = "";
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    for (i = 0; i < a.length; i++) hex += ("0" + a[i].toString(16)).slice(-2);
+    return hex;
+  }
+  /* Hash cadangan untuk browser tanpa Web Crypto (mis. bukan HTTPS). */
+  function hashCadangan(teks){
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57, putaran, i, ch;
+    for (putaran = 0; putaran < 200; putaran++) {
+      for (i = 0; i < teks.length; i++) {
+        ch = teks.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    }
+    return ("0000000" + (h2 >>> 0).toString(16)).slice(-8) +
+           ("0000000" + (h1 >>> 0).toString(16)).slice(-8);
+  }
+  function hitungHash(salt, password){
+    var teks = salt + ":" + password;
+    if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks)).then(function(buf){
+        var hex = "";
+        new Uint8Array(buf).forEach(function(b){ hex += ("0" + b.toString(16)).slice(-2); });
+        return {algo:"sha256", hash:hex};
+      });
+    }
+    return Promise.resolve({algo:"cyrb", hash:hashCadangan(teks)});
+  }
+  function sesiAktif(){
+    try { return sessionStorage.getItem(KUNCI_SESI) === "1"; } catch (e) { return false; }
+  }
+  function setSesi(aktif){
+    try {
+      if (aktif) sessionStorage.setItem(KUNCI_SESI, "1");
+      else sessionStorage.removeItem(KUNCI_SESI);
+    } catch (e) {}
+  }
+  function tampilErrorLogin(pesan){
+    var e = el("adminLoginError");
+    e.textContent = pesan || "";
+    e.hidden = !pesan;
+  }
+  /* Tampilkan form buat-password (pertama kali), form login, atau
+     isi panel bila sesi masih aktif. Mengembalikan status login. */
+  function segarkanTampilanLogin(){
+    var tersimpan = bacaHashTersimpan();
+    sudahLogin = !!(tersimpan && sesiAktif());
+    el("adminLogin").hidden = sudahLogin;
+    el("adminKonten").hidden = !sudahLogin;
+    el("adminLogout").hidden = !sudahLogin;
+    if (!sudahLogin) {
+      var pertama = !tersimpan;
+      el("adminLoginJudul").textContent = pertama ? "Buat Password Admin" : "Login Admin";
+      el("adminLoginKet").innerHTML = pertama
+        ? "Pertama kali di perangkat ini — username <b>admin</b>, buat password Anda sendiri untuk mengunci panel. Minimal 6 karakter."
+        : "Masuk dengan username <b>admin</b> dan password Anda untuk membuka panel.";
+      el("adminPwUlangWrap").hidden = !pertama;
+      el("adminPw").setAttribute("autocomplete", pertama ? "new-password" : "current-password");
+      el("adminPw").placeholder = pertama ? "Buat password baru" : "Password admin";
+      el("adminLoginBtn").textContent = pertama ? "Simpan Password & Masuk" : "Masuk";
+      el("adminLoginCatatan").textContent = pertama
+        ? "Password tidak disimpan apa adanya — yang tersimpan di perangkat ini hanya hash-nya. Ingat baik-baik ya, karena tidak ada server untuk memulihkannya."
+        : "Lupa password? Login ini tersimpan di perangkat ini, jadi reset-nya dengan menghapus data situs ini di pengaturan browser, lalu buat password baru di sini.";
+      tampilErrorLogin("");
+    }
+    return sudahLogin;
+  }
+  function masukPanel(pesan){
+    setSesi(true);
+    el("adminPw").value = ""; el("adminPwUlang").value = "";
+    segarkanTampilanLogin();
+    segarkanJumlahPaket(); renderPreviewPaket(); renderPreviewPromo();
+    toast(pesan);
+    var nama = el("adminNama"); if (nama) nama.focus();
+  }
+  el("adminLoginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (nilai("adminUser").toLowerCase() !== "admin") {
+      tampilErrorLogin("Username harus: admin");
+      el("adminUser").focus();
+      return;
+    }
+    var pw = el("adminPw").value;
+    if (pw.length < 6) {
+      tampilErrorLogin("Password minimal 6 karakter.");
+      el("adminPw").focus();
+      return;
+    }
+    var tersimpan = bacaHashTersimpan();
+    var tombol = el("adminLoginBtn");
+    tombol.disabled = true;
+    function selesai(){ tombol.disabled = false; }
+    if (!tersimpan) {
+      /* Pertama kali: buat password sendiri, simpan hash-nya saja. */
+      if (pw !== el("adminPwUlang").value) {
+        selesai();
+        tampilErrorLogin("Password ulangan tidak sama, coba ketik lagi.");
+        el("adminPwUlang").focus();
+        return;
+      }
+      var salt = buatSalt();
+      hitungHash(salt, pw).then(function(hasil){
+        simpanHash({user:"admin", salt:salt, algo:hasil.algo, hash:hasil.hash,
+                    dibuat:new Date().toISOString()});
+        selesai();
+        masukPanel("Password admin tersimpan — selamat datang, admin");
+      }, function(){
+        selesai();
+        tampilErrorLogin("Password gagal disimpan, coba lagi.");
+      });
+    } else {
+      hitungHash(tersimpan.salt, pw).then(function(hasil){
+        selesai();
+        if (hasil.algo !== tersimpan.algo) {
+          tampilErrorLogin("Password tidak bisa diverifikasi di browser ini. Buka website lewat alamat resminya (https) lalu coba lagi.");
+          return;
+        }
+        if (hasil.hash === tersimpan.hash) {
+          masukPanel("Selamat datang kembali, admin");
+        } else {
+          tampilErrorLogin("Password salah. Coba lagi ya.");
+          el("adminPw").value = "";
+          el("adminPw").focus();
+        }
+      }, function(){
+        selesai();
+        tampilErrorLogin("Login gagal diproses, coba lagi.");
+      });
+    }
+  });
+  el("adminPwLihat").addEventListener("click", function(){
+    var pw = el("adminPw");
+    var tampil = pw.type === "password";
+    pw.type = tampil ? "text" : "password";
+    this.textContent = tampil ? "Sembunyi" : "Lihat";
+    pw.focus();
+  });
+  el("adminLogout").addEventListener("click", function(){
+    setSesi(false);
+    el("adminPw").value = ""; el("adminPwUlang").value = "";
+    segarkanTampilanLogin();
+    toast("Sudah logout — panel admin terkunci lagi");
+    el("adminPw").focus();
+  });
+  segarkanTampilanLogin();
   function kodeBerikut(){
     var maks = 0;
     PAKET_JADI.forEach(function(p){
@@ -2424,8 +2662,13 @@ updateBar();
   function bukaAdmin(){
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
-    segarkanJumlahPaket(); renderPreviewPaket(); renderPreviewPromo();
-    var nama = el("adminNama"); if (nama) nama.focus();
+    if (segarkanTampilanLogin()) {
+      segarkanJumlahPaket(); renderPreviewPaket(); renderPreviewPromo();
+      var nama = el("adminNama"); if (nama) nama.focus();
+    } else {
+      /* Terkunci: form buat password (pertama kali) / login dulu. */
+      var pw = el("adminPw"); if (pw) pw.focus();
+    }
   }
   function tutupAdmin(){
     overlay.hidden = true;
